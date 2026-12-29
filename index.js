@@ -19,7 +19,9 @@ import {
 } from './src/flux.js';
 
 const TIME_ZONE = process.env.TZ || 'Europe/Paris';
-const themeOf = (settings) => (settings?.theme === 'dark' ? 'dark' : 'light');
+// 'dark' was the default of the first manifest: the core still sends it for a widget
+// nobody configured, so the dark theme has its own value, 'night'.
+const themeOf = (settings) => (settings?.theme === 'night' ? 'dark' : 'light');
 
 const gladys = new GladysIntegration();
 const DEVICE = gladys.externalIds('house', 'main').device;

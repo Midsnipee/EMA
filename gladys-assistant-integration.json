@@ -113,17 +113,17 @@
           },
           "options": [
             {
-              "value": "dark",
-              "label": {
-                "en": "Dark",
-                "fr": "Sombre"
-              }
-            },
-            {
               "value": "light",
               "label": {
                 "en": "Light",
                 "fr": "Clair"
+              }
+            },
+            {
+              "value": "night",
+              "label": {
+                "en": "Dark",
+                "fr": "Sombre"
               }
             }
           ]
