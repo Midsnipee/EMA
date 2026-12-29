@@ -61,14 +61,14 @@ const FONT = {
 
 /** The dots along an active flow: one every DOT_PERIOD px. */
 export const DOT_PERIOD = 34;
-export const FRAMES = 24;
-export const FRAME_MS = 50;
+export const FRAMES = 16;
+export const FRAME_MS = 70;
 
 /**
  * Whole periods moved per loop, so that the loop joins seamlessly: faster with
  * the power, and well under half a period per frame (beyond, it looks reversed).
  */
-export const periodsPerLoop = (w) => (w < 5 ? 0 : Math.min(5, 1 + Math.round(w / 1200)));
+export const periodsPerLoop = (w) => (w < 5 ? 0 : Math.min(4, 1 + Math.round(w / 1400)));
 
 const dotOf = (w) => Math.min(12, 7 + w / 800);
 

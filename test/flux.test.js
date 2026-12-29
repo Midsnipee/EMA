@@ -75,7 +75,7 @@ test('every combination of flows gives a decodable picture under the limit', asy
     assert.deepEqual(validateWidgetImage(b64), []);
     const image = sharp(Buffer.from(b64, 'base64'), { animated: true });
     const meta = await image.metadata();
-    assert.deepEqual([meta.width, meta.pageHeight ?? meta.height, meta.pages ?? 1], [1600, 900, production || grid ? 24 : 1]);
+    assert.deepEqual([meta.width, meta.pageHeight ?? meta.height, meta.pages ?? 1], [1600, 900, production || grid ? 16 : 1]);
     await image.raw().toBuffer();
   }
 });

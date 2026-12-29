@@ -19,6 +19,8 @@ const FONT_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'fonts');
 const MAX_BYTES = 300 * 1024;
 /** Output pixels per drawing unit: 1600 x 900. Boxes on multiples of 8 stay on even pixels. */
 const SCALE = 1.25;
+/** The size of the parts is known after a few: change quality early, not after a whole loop. */
+const PROBE = 3;
 
 /** One layer as premultiplied RGBA pixels. */
 function raster(svg, withText) {
@@ -132,6 +134,8 @@ export async function renderPicture(flows, { theme, labels }) {
     for (let i = 1; i < FRAMES; i += 1) {
       const dots = raster(dotsSvg(flows, { ...o, phase: i / FRAMES, box }));
       const part = flatten(under, dots, over);
+      // The pixels live outside the JS heap, which does not know their weight: collect them.
+      globalThis.gc?.();
       frames.push({
         still: await webp(part, quality),
         x: box[0] * SCALE,
@@ -139,6 +143,12 @@ export async function renderPicture(flows, { theme, labels }) {
         width: part.width,
         height: part.height,
       });
+      if (i === PROBE && frames[0].still.length + frames[i].still.length * (FRAMES - 1) > MAX_BYTES) {
+        break;
+      }
+    }
+    if (frames.length < FRAMES) {
+      continue;
     }
     const out = animate(frames, { width, height, frameMs: FRAME_MS });
     if (out.length <= MAX_BYTES) {

@@ -8,4 +8,6 @@ COPY fonts ./fonts
 ENV NODE_ENV=production
 VOLUME ["/data"]
 USER node
-CMD ["node", "index.js"]
+# Gladys gives 256 MB: src/render.js collects its pixel buffers itself.
+ENV MALLOC_ARENA_MAX=2
+CMD ["node", "--expose-gc", "index.js"]
