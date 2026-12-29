@@ -97,8 +97,8 @@
         "fr": "Flux solaire"
       },
       "description": {
-        "en": "The flows like the flux-solaire page: animated diagram and readings.",
-        "fr": "Les flux comme la page flux-solaire : schéma animé et mesures."
+        "en": "The flows of the house: animated diagram and readings.",
+        "fr": "Les flux de la maison : schéma animé et mesures."
       },
       "icon": "sun",
       "settings": [
@@ -106,7 +106,7 @@
           "key": "theme",
           "type": "select",
           "required": false,
-          "default": "dark",
+          "default": "light",
           "label": {
             "en": "Theme of the picture",
             "fr": "Thème du schéma"
@@ -129,6 +129,18 @@
           ]
         }
       ]
+    },
+    {
+      "key": "daily",
+      "label": {
+        "en": "Daily energy",
+        "fr": "Bilan du jour"
+      },
+      "description": {
+        "en": "Solar production and house consumption since midnight, without an image.",
+        "fr": "Production solaire et consommation de la maison depuis minuit, sans image."
+      },
+      "icon": "bar-chart-2"
     }
   ]
 }

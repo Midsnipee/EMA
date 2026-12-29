@@ -44,9 +44,17 @@ battery today** (kWh drawn). The flux-solaire service computes them from the
 Ecojoko power every 10 s and resets them at midnight. A gap of more than 10
 minutes in the service is not counted.
 
-## The widget
+## The widgets
 
-The diagram of the flux-solaire page: panels, house and virtual battery, dots running along the arrows (faster as the power rises), the values on the arrows, and on the right the four readings (production, consumption, Ecojoko, self-consumption) with the time of the last reading. It is an animated WebP image: set **Theme of the picture** (dark or light) in the widget settings to match the Gladys theme. On a PC, put the widget in a narrow dashboard column so it does not take the whole width.
+**Solar flows**: panels, house and virtual battery, dots moving along the
+active flows (faster with the power), and six readings on the right. At night a
+moon replaces the sun. The **Theme of the picture** setting (light or dark)
+matches the Gladys theme; the picture has its own background, so it stays
+readable either way. The bars of the battery are a drawing, not a level: a
+virtual battery has no maximum capacity.
+
+**Daily energy**: production and consumption since midnight, balance of the
+virtual battery and of the day.
 
 ## Troubleshooting
 

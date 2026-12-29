@@ -5,6 +5,7 @@
 // -----------------------------------------------------------------------------
 
 import { GladysIntegration, logger } from '@gladysassistant/integration-sdk';
+import { dailyWidget } from './src/daily-widget.js';
 import { renderPicture } from './src/render.js';
 import { labelsOf, pictureKey } from './src/picture.js';
 import {
@@ -18,7 +19,7 @@ import {
 } from './src/flux.js';
 
 const TIME_ZONE = process.env.TZ || 'Europe/Paris';
-const themeOf = (settings) => (settings?.theme === 'light' ? 'light' : 'dark');
+const themeOf = (settings) => (settings?.theme === 'dark' ? 'dark' : 'light');
 
 const gladys = new GladysIntegration();
 const DEVICE = gladys.externalIds('house', 'main').device;
@@ -32,7 +33,7 @@ const state = {
   timer: null,
   images: new Map(), // key -> base64 picture, finished ones only, the last few
   ready: new Map(), // theme -> key of its last finished picture
-  themes: new Set(['dark']), // the themes the widgets asked for
+  themes: new Set(), // the themes the widgets asked for
   rendering: Promise.resolve(), // one render at a time: it is CPU work on the Gladys host
   pending: new Map(), // theme -> key being rendered
   created: false,
@@ -165,6 +166,17 @@ function stop() {
 
 // --- Handlers, before connect() ------------------------------------------------------
 gladys.onScanRequest(() => gladys.publishDiscoveredDevices(discovered()));
+gladys.onWidgetGet('daily', async () => {
+  try {
+    const res = await fetch(`${state.config.service_url}/api/daily`, { signal: AbortSignal.timeout(20_000) });
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+    return dailyWidget({ ...(await res.json()), batteryKwh: state.error ? null : (state.flows?.remaining ?? null) });
+  } catch {
+    return dailyWidget(null, true);
+  }
+});
 gladys.onDeviceCreated(async () => {
   await refreshCreated();
   if (state.flows) {
