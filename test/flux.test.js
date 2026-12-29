@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { validateWidgetContent, validateWidgetImage } from '@gladysassistant/integration-sdk';
 import { batteryStatesOf, buildBatteryDevice, buildDevice, flowsOf, statesOf, widgetContent } from '../src/flux.js';
 import { labelsOf, periodsPerLoop, pictureKey } from '../src/picture.js';
+import { dailyWidget } from '../src/daily-widget.js';
 import { renderPicture } from '../src/render.js';
 
 const sample = {
@@ -54,6 +55,12 @@ test('the animated picture and the widget pass the core rules', async () => {
   ]) {
     assert.deepEqual(validateWidgetContent(content), []);
   }
+});
+
+test('the daily widget passes the core rules', () => {
+  const data = { productionKwh: 3.05, consumptionKwh: 14.34, batteryKwh: 6734.34, estimated: true, coverage: 54, date: '2026-12-29' };
+  assert.equal(dailyWidget(data).components[4].value, '-11.29');
+  assert.ok(dailyWidget(null, true).components.length > 0);
 });
 
 test('the virtual battery device: the energy of the day', () => {

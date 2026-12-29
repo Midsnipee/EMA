@@ -44,9 +44,16 @@ la batterie aujourd'hui** (kWh soutirés). Le service flux-solaire les calcule
 à partir de la puissance Ecojoko toutes les 10 s et les remet à zéro à
 minuit. Une coupure de plus de 10 minutes du service n'est pas comptée.
 
-## Le widget
+## Les widgets
 
-Le schéma de la page flux-solaire : panneaux, maison et batterie virtuelle, des points qui défilent le long des flèches (plus vite quand la puissance monte), les valeurs sur les flèches, et à droite les quatre mesures (production, consommation, Ecojoko, autoconsommation) avec l'heure de la dernière lecture. C'est une image WebP animée : réglage **Thème du schéma** (sombre ou clair) dans les paramètres du widget, à accorder au thème de Gladys. Sur PC, placez le widget dans une colonne étroite du tableau de bord pour qu'il ne prenne pas toute la largeur.
+**Flux solaire** : panneaux, maison et batterie virtuelle, avec des points qui
+défilent dans le sens du courant (plus vite quand la puissance monte), et à
+droite les six mesures. Ce qui est à zéro passe en gris. C'est une image WebP
+animée avec son propre fond : réglage **Thème du schéma** (clair par défaut,
+ou sombre) dans les paramètres du widget.
+
+**Bilan du jour** : production, consommation, batterie virtuelle et bilan
+depuis minuit.
 
 ## Dépannage
 
